@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOVV GTPS Promote</title>
+  <style>
+    body {
+      margin:0;
+      font-family: Arial, sans-serif;
+      color:white;
+      text-align:center;
+      background:url('https://png.pngtree.com/background/20230629/original/pngtree-d-render-of-shiny-geometric-abstract-background-in-blue-and-violet-picture-image_4090394.jpg') no-repeat center center fixed;
+      background-size:cover;
+      overflow-x:hidden;
+    }
+
+    h1 {
+      font-size:2.2em;
+      font-weight:bold;
+      animation:rgbText 3s linear infinite;
+      margin-top:15px;
+    }
+
+    @keyframes rgbText {
+      0%{color:red}
+      25%{color:orange}
+      50%{color:lime}
+      75%{color:cyan}
+      100%{color:magenta}
+    }
+
+    .container {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap:15px;
+      padding:15px;
+    }
+
+    .plan {
+      background:rgba(0,0,0,0.6);
+      border:2px solid;
+      border-radius:12px;
+      padding:15px;
+      box-shadow:0 0 15px rgba(255,255,255,0.4);
+      animation:rgbBorder 4s linear infinite;
+    }
+
+    @keyframes rgbBorder {
+      0%{border-color:red; box-shadow:0 0 15px red}
+      25%{border-color:lime; box-shadow:0 0 15px lime}
+      50%{border-color:cyan; box-shadow:0 0 15px cyan}
+      75%{border-color:magenta; box-shadow:0 0 15px magenta}
+      100%{border-color:red; box-shadow:0 0 15px red}
+    }
+
+    .recommended {
+      color:red;
+      font-weight:bold;
+      animation:pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from{opacity:1} to{opacity:0.3}
+    }
+
+    input,select {
+      width:90%;
+      padding:8px;
+      margin:5px 0;
+      border-radius:6px;
+      border:none;
+    }
+
+    .btn {
+      display:inline-block;
+      margin-top:8px;
+      padding:10px 18px;
+      border:none;
+      border-radius:8px;
+      font-weight:bold;
+      cursor:pointer;
+      animation:rgbBorder 3s linear infinite;
+      background:rgba(0,0,0,0.6);
+      color:white;
+    }
+
+    .btn-wide {
+      width:90%;
+    }
+
+    #notification {
+      position:fixed;
+      top:15px;
+      right:15px;
+      background:rgba(0,0,0,0.7);
+      padding:10px 15px;
+      border-radius:8px;
+      color:#0f0;
+      display:none;
+    }
+
+    canvas {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .counter {
+      margin-top:8px;
+      font-size:0.9em;
+      color:yellow;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="rain"></canvas>
+  <h1>ORDER PROMOTE GTPS</h1>
+
+  <div>
+    <label>Nama GTPS kalian:</label><br>
+    <input type="text" id="gtpsName" placeholder="Masukkan nama GTPS">
+  </div>
+  <div>
+    <label>Metode Pembayaran 🏛️</label><br>
+    <select id="payment">
+      <option value="">--Pilih--</option>
+      <option>DANA</option>
+      <option>OVO</option>
+      <option>GOPAY</option>
+      <option>QRIS [ALL PAYMENT]</option>
+    </select>
+  </div>
+
+  <div class="container">
+    <div class="plan">
+      <h3>BASIC PLAN</h3>
+      <p>FREE (Limit 1x/hari)</p>
+      <button class="btn btn-wide" onclick="order('BASIC PLAN','FREE')">ORDER</button>
+      <div class="counter" id="basicCounter">Sisa 1/1 order hari ini</div>
+      <div class="counter" id="basicTimer">Reset dalam --:--</div>
+    </div>
+    <div class="plan"><h3>NORMAL SKIP</h3><p>5.000 IDR</p><button class="btn btn-wide" onclick="order('NORMAL SKIP','5.000 IDR')">ORDER</button></div>
+    <div class="plan"><h3>SKIP</h3><p>10.000 IDR</p><button class="btn btn-wide" onclick="order('SKIP','10.000 IDR')">ORDER</button></div>
+    <div class="plan"><h3>MSKIP</h3><p>15.000 IDR</p><button class="btn btn-wide" onclick="order('MSKIP','15.000 IDR')">ORDER</button></div>
+    <div class="plan"><h3>USKIP</h3><p>20.000 IDR</p><button class="btn btn-wide" onclick="order('USKIP','20.000 IDR')">ORDER</button></div>
+    <div class="plan"><h3>SKIPALL</h3><p>25.000 IDR</p><button class="btn btn-wide" onclick="order('SKIPALL','25.000 IDR')">ORDER</button></div>
+    <div class="plan"><h3>SKIPALL++</h3><p>30.000 IDR</p><button class="btn btn-wide" onclick="order('SKIPALL++','30.000 IDR')">ORDER</button></div>
+    <div class="plan">
+      <div class="recommended">RECOMMENDED</div>
+      <h3>MEGA USKIP</h3><p>35.000 IDR</p>
+      <button class="btn btn-wide" onclick="order('MEGA USKIP','35.000 IDR')">ORDER</button>
+    </div>
+  </div>
+
+  <div style="margin:20px;">
+    <button class="btn" onclick="window.open('https://wa.me/6281215839971','_blank')">WHATSAPP OWNER</button>
+    <button class="btn" onclick="window.open('https://chat.whatsapp.com/HVRAdyfnezw29U3s0PG1A4','_blank')">GROUB FREE ROLE / RULES</button>
+  </div>
+
+  <div id="notification">✅ Pesan terkirim!</div>
+
+<script>
+const basicKey="basicOrder";
+const nameKey="basicName";
+
+function getResetTime(){
+  let now=new Date();
+  let reset=new Date(now);
+  reset.setHours(24,0,0,0);
+  return reset;
+}
+
+function updateTimer(){
+  let now=new Date();
+  let reset=getResetTime();
+  let diff=reset-now;
+  if(diff<0)diff=0;
+  let h=Math.floor(diff/1000/60/60);
+  let m=Math.floor((diff/1000/60)%60);
+  document.getElementById("basicTimer").innerText="Reset dalam "+h+" jam "+m+" menit";
+}
+
+setInterval(updateTimer,60000);updateTimer();
+
+function order(plan,price){
+  let name=document.getElementById("gtpsName").value.trim();
+  let pay=document.getElementById("payment").value;
+  if(!name){alert("Masukkan Nama GTPS dulu!");return;}
+  if(!pay){alert("Pilih metode pembayaran dulu!");return;}
+
+  let today=new Date().toDateString();
+  let stored=JSON.parse(localStorage.getItem(basicKey)||"{}");
+  let storedName=localStorage.getItem(nameKey);
+
+  if(plan==="BASIC PLAN"){
+    if(stored.date===today){
+      if(stored.count>=1){alert("Limit 1x/hari untuk Basic Plan sudah habis!");return;}
+      if(storedName===name){alert("Nama GTPS ini sudah order hari ini!");return;}
+    }
+    stored={date:today,count:1};
+    localStorage.setItem(basicKey,JSON.stringify(stored));
+    localStorage.setItem(nameKey,name);
+    document.getElementById("basicCounter").innerText="Sisa 0/1 order hari ini";
+  }
+
+  let msg=`📝 ORDER PROMOTE GTPS MIN
+
+📛 NAMA GTPS  : ${name}
+📦 PLAN       : ${plan}
+💷 HARGA : ${price}
+💰 PEMBAYARAN : ${pay}
+📨 FAST RESS YA MIN DOVV`;
+
+  let url="https://wa.me/6281215839971?text="+encodeURIComponent(msg);
+  window.open(url,"_blank");
+  showNotif("✅ Pesan terkirim!");
+}
+
+function showNotif(txt){
+  let n=document.getElementById("notification");
+  n.innerText=txt;
+  n.style.display="block";
+  setTimeout(()=>n.style.display="none",2500);
+}
+
+// Rain animation
+const canvas=document.getElementById("rain");
+const ctx=canvas.getContext("2d");
+let drops=[];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+window.addEventListener("resize",resize);resize();
+for(let i=0;i<150;i++){drops.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,len:10+Math.random()*20,spd:2+Math.random()*5});}
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle="rgba(173,216,230,0.6)";
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  for(let d of drops){
+    ctx.moveTo(d.x,d.y);
+    ctx.lineTo(d.x,d.y+d.len);
+  }
+  ctx.stroke();
+  move();
+}
+function move(){
+  for(let d of drops){
+    d.y+=d.spd;
+    if(d.y>canvas.height){d.y=0;d.x=Math.random()*canvas.width;}
+  }
+}
+setInterval(draw,33);
+</script>
+</body>
+  </html>
+        
